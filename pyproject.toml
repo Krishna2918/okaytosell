@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "okaytosell"
+version = "0.1.0"
+description = "One page that says which of your businesses is safe to sell"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "the okaytosell authors" }]
+
+[project.scripts]
+okaytosell = "okaytosell.okaytosell:main"
+
+[tool.setuptools]
+packages = ["okaytosell", "okaytosell.example", "okaytosell.example.facts"]
+package-dir = { okaytosell = "." }
+
+[tool.setuptools.package-data]
+"okaytosell.example" = ["*.tsv"]
+"okaytosell.example.facts" = ["*.txt"]

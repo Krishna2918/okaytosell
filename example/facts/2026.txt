@@ -1,0 +1,3 @@
+# business key | item id | yes or no | YYYY-MM-DD | proof
+widgets | OWN-01 | yes | 2026-12-01 | Sam (made up) is named in the team sheet
+widgets | DEL-02 | no | 2026-12-01 | the delivery job is switched off (made up)

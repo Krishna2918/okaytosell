@@ -1,0 +1,72 @@
+# Go-live checklist. One row per check. AUTO rows are decided by okaytosell.py; PERSON rows by a line in facts/.
+# applies: all, or any of web shop sub app b2b fun media backend (the 'kind' column of businesses.tsv).
+id	group	label	question	check	applies	how	who	severity	next
+DOM-01	DOM	Name resolves	Does the web name lead to a server?	AUTO	web	DNS lookup of the name	tech	STOPS SELLING	Add or repair the DNS record for this name
+DOM-02	DOM	Secure certificate	Does https open with a valid certificate?	AUTO	web	TLS handshake with normal checking	tech	STOPS SELLING	Renew or reissue the certificate at the host
+DOM-03	DOM	Certificate runs out	Is the certificate good for at least 14 more days?	AUTO	web	Expiry date read from the certificate	tech	SHOULD	Check why auto-renewal has not run
+DOM-04	DOM	http to https	Does the plain http address send people to https?	AUTO	web	One GET on http, not followed	tech	SHOULD	Turn on the https redirect at the host
+DOM-05	DOM	www twin	Do both the www and the plain name reach the site?	AUTO	web	GET on the other form of the name	tech	NICE	Add the missing www or plain DNS record and redirect
+DOM-06	DOM	Domain renewal	Is the renewal date known and auto-renew on, in an account we can open?	PERSON	web	Look in the registrar account	owner + tech	SHOULD	Open the registrar account, note the date, turn on auto-renew
+WEB-01	WEB	Page works	Does the page open with real content?	AUTO	web,media	GET, status 200, not an error or parked page	tech	STOPS SELLING	Repair or redeploy the page
+WEB-02	WEB	Telephone layout	Is the page set up for a telephone screen?	AUTO	web	Viewport tag on the page	web	SHOULD	Add the viewport tag and check the layout on a phone
+WEB-03	WEB	Quick to load	Does the page arrive quickly and is it not too heavy?	AUTO	web	Under 3 seconds and under 1 MB of HTML, measured from the machine that runs the check	web	SHOULD	Make the page lighter (pictures and data out of the HTML)
+WEB-04	WEB	Tried on a telephone	Has a person opened it on a real telephone: quick, readable, buttons work?	PERSON	web	Open on a phone on mobile data and try every button that does not pay	web	STOPS SELLING	Open it on a phone and send one fact line
+WEB-05	WEB	Links and files load	Do the links and script files on the first page load?	AUTO	web	GET on the script files and up to 10 own links; never checkout, sign-in or account links	web	SHOULD	Repair or remove the broken links
+WEB-06	WEB	No unfinished text	Is the first page free of placeholder text?	AUTO	web	Looks for lorem ipsum, TO CONFIRM, TODO, [insert	web	SHOULD	Replace the placeholder text
+WEB-07	WEB	Missing page says so	Does a wrong address answer 'not found'?	AUTO	web	GET a made-up address	web	NICE	Return 404 for unknown addresses
+WEB-08	WEB	Service behind the page	Does the service behind the page answer its health address?	AUTO	shop,backend	GET the health address recorded in businesses.tsv	tech	STOPS SELLING	Check the server or worker; record a health address if none
+GA-01	GA	Google Analytics	Is Google Analytics on the page?	AUTO	web	Looks for the Google tag on the page and in its own scripts	web	SHOULD	Create the GA4 property and add the tag
+GA-02	GA	Visits arrive	Do visits and button presses show up in Google Analytics?	PERSON	web	Open the GA real-time view while visiting	web	SHOULD	Visit the page and watch GA real time
+GA-03	GA	Sale or sign-up counted	Is the sale or sign-up recorded as a key event?	PERSON	shop,app	Do one test action and find it in GA	web	SHOULD	Add the purchase or sign-up event and mark it as key
+SEO-01	SEO	robots.txt	Is there a robots.txt that lets search engines in?	AUTO	web	GET /robots.txt	web	SHOULD	Publish a robots.txt that lets search engines in
+SEO-02	SEO	Sitemap	Is there a sitemap?	AUTO	web	GET the sitemap named in robots.txt, or /sitemap.xml	web	SHOULD	Publish sitemap.xml and name it in robots.txt
+SEO-03	SEO	Not hidden from search	Is the first page allowed in search results?	AUTO	web	Looks for noindex	web	SHOULD	Remove noindex when the page is meant to be found
+SEO-04	SEO	Search Console	Is the site verified in Search Console and the sitemap submitted?	PERSON	web	Look in Search Console	web	SHOULD	Verify the domain and submit the sitemap
+SHR-01	SHR	Page title	Does the page have a real title?	AUTO	web	Title tag, not a starter-kit default	web	SHOULD	Write a title that names the business
+SHR-02	SHR	Description	Does the page have a short description for search results?	AUTO	web	Meta description	web	SHOULD	Add a one-sentence description
+SHR-03	SHR	Sharing text	Does a shared link show a title and a text?	AUTO	web	og:title and og:description	web	SHOULD	Add the og:title and og:description tags
+SHR-04	SHR	Sharing picture	Does a shared link show a picture, and does the picture load?	AUTO	web	og:image present and fetched	web	SHOULD	Add an og:image that opens
+SHR-05	SHR	Small icon	Is there a small icon for the browser tab?	AUTO	web	Icon link or /favicon.ico	web	NICE	Add a favicon
+MAIL-01	MAIL	Can receive mail	Can the domain receive mail (MX)?	AUTO	web	DNS MX record	tech	STOPS SELLING	Add MX records for the mail provider
+MAIL-02	MAIL	SPF	Is there one correct SPF record?	AUTO	web	DNS TXT on the domain, or on its send. name	tech	SHOULD	Publish one SPF record that names your sender
+MAIL-03	MAIL	DKIM	Is the DKIM key published (selector known)?	AUTO	web	DNS TXT at the recorded selector	tech	SHOULD	Record the selector in businesses.tsv or publish the key
+MAIL-04	MAIL	DMARC	Is there a DMARC record?	AUTO	web	DNS TXT at _dmarc	tech	SHOULD	Publish a DMARC record (start with p=none and reports)
+MAIL-05	MAIL	Contact shown	Is a contact address or contact form shown?	AUTO	web	Looks on the first, contact and legal pages	web	STOPS SELLING	Show a contact address that is read
+MAIL-06	MAIL	Contact is read	Was a test message to that address read and answered?	PERSON	shop,b2b,app	Send one test message and wait for the reply	web	STOPS SELLING	Send a test message to the shown address and record the reply
+MAIL-07	MAIL	Our mails arrive	Do welcome and receipt mails arrive in the inbox, not spam?	PERSON	shop,app	Send one of each to a test inbox	tech	SHOULD	Send a test welcome and receipt and look where they land
+PAY-01	PAY	Own name at checkout	Does the checkout show this business's own name?	PERSON	shop	Open the checkout and read the name; do not pay	tech	STOPS SELLING	Give the checkout this business's name, product and statement words
+PAY-02	PAY	Real test order	Did one real order go through from start to end?	PERSON	shop	One real order on your own card, then check every step	owner + tech	STOPS SELLING	Place one real order on your own card and follow it
+PAY-03	PAY	Receipt	Did the buyer get a receipt with the right name?	PERSON	shop	Read the receipt from the test order	tech	STOPS SELLING	Check the receipt from the test order
+PAY-04	PAY	Refund	Has a refund been tried and did the money come back?	PERSON	shop	Refund the test order	owner + tech	STOPS SELLING	Refund the test order and confirm it
+PAY-05	PAY	Cancel	Does cancel stop the next charge?	PERSON	sub	Cancel the test subscription and look at the next charge date	tech	STOPS SELLING	Cancel the test subscription and confirm no next charge
+PAY-06	PAY	Price shown	Is the price on the page before the buy button?	AUTO	shop	Looks for an amount on the first or pricing page	web	SHOULD	Show the price beside the buy button
+PAY-07	PAY	Charged equals shown	Is the amount charged the amount shown?	PERSON	shop	Compare the receipt with the page	tech	SHOULD	Compare the test receipt with the page price
+PAY-08	PAY	Tax	Has the tax handling been decided?	PERSON	shop	A written decision	owner	SHOULD	Owner or accountant decides; record it
+DEL-01	DEL	One real delivery	Did one real buyer (or test buyer) receive what was paid for?	PERSON	shop	One real example: the thing itself, received	tech	STOPS SELLING	Run one order and keep the thing that arrived as proof
+DEL-02	DEL	Delivery switched on	Is delivery switched on right now?	PERSON	shop	Read the switch, the timer or the queue that delivers	tech	STOPS SELLING	Switch delivery on, or close the checkout until it is
+DEL-03	DEL	Failed delivery alarm	If delivery fails, is someone told the same day?	PERSON	shop	Make one delivery fail in a test and see who hears	tech	STOPS SELLING	Add an alarm for a paid order with nothing delivered
+DEL-04	DEL	Promises kept	Is every promise on the page something we really deliver?	PERSON	shop,b2b,app	List the page's promises and tick each against the product	web + tech	SHOULD	Fix the product or take the promise off the page
+DEL-05	DEL	Sample to show	Can we show a sample or demo of what is sold?	PERSON	b2b	Open the sample or demo	web	SHOULD	Prepare one sample or demo a buyer can see
+LEG-01	LEG	Privacy page	Is there a privacy page?	AUTO	web	Follows the link or the usual addresses	web	STOPS SELLING	Write the page, owner approves the words, publish
+LEG-02	LEG	Terms page	Is there a terms page?	AUTO	shop,app,b2b	Follows the link or the usual addresses	web	STOPS SELLING	Write the page, owner approves the words, publish
+LEG-03	LEG	Refund rule	Is the refund rule written?	AUTO	shop	A refund page, or a refund heading in the terms	web	STOPS SELLING	Write the refund rule, owner approves the words, publish
+LEG-04	LEG	Company name	Is the company's legal name on the pages?	AUTO	shop,app,b2b	Looks for the legal name recorded in businesses.tsv	web	STOPS SELLING	Add the company name to the footer and legal pages
+LEG-05	LEG	Mailing address	Is the business mailing address on the pages?	AUTO	shop,b2b	Looks for the address recorded in businesses.tsv	web	SHOULD	Add the mailing line to the footer and legal pages
+LEG-06	LEG	Renewal wording	Do the pages say it renews and how to cancel?	AUTO	sub	Looks for renewal and cancel words	web	STOPS SELLING	Say that it renews, how often, and how to cancel
+LEG-07	LEG	Age or entertainment	Is there 'for entertainment' or age wording?	AUTO	fun	Looks for entertainment or age words	web	SHOULD	Add the entertainment or age line (owner approves the words)
+LEG-08	LEG	Not a draft	Are the published legal pages final, not drafts?	AUTO	web	Looks for draft, TO CONFIRM, not in force	web	STOPS SELLING	Finish the text or take the draft down
+LEG-09	LEG	Pages match the product	Has a person read the legal pages against what the product really does and collects?	PERSON	shop,app,b2b	Read them beside the product	web	SHOULD	Read the legal pages against the product and fix differences
+SOC-01	SOC	Social accounts	Do our own social accounts exist, with the right links?	PERSON	web,media	Open each account	web	SHOULD	Create or claim the accounts and link them
+SOC-02	SOC	Social links	Do the social links on the page lead somewhere?	AUTO	web	Flags only links that answer 'not found'	web	NICE	Repair the dead social link
+MON-01	MON	Down alarm	Is a named person told within an hour if the page or checkout is down?	PERSON	web	Name the alarm and the person	tech	SHOULD	Set an uptime alarm with a named receiver
+MON-02	MON	Money alarm	Is someone told at once when money comes in or a payment fails?	PERSON	shop	See one real alert arrive	tech	STOPS SELLING	Send payment alerts to a person and prove one arrives
+BAK-01	BAK	Backup and restore	Are orders and customer data backed up, and was a restore tried?	PERSON	shop,app	Date of the last restore that worked	tech	SHOULD	Back up and do one practice restore
+BAK-02	BAK	Way back	Is there a tried way back to the previous version?	PERSON	web,app	Written rollback step that was run once	tech	SHOULD	Write the rollback step and try it
+SUP-01	SUP	Answer time	Are customer messages answered within a stated time?	PERSON	shop,app,b2b	State the time and who answers	web	SHOULD	Decide the answer time and who answers
+COST-01	COST	Monthly cost	Is the monthly cost written down?	PERSON	all	Hosting, domain, mail, AI, payment fees	tech	SHOULD	List the monthly costs
+COST-02	COST	Price covers cost	Does the price cover the cost of serving one buyer?	PERSON	shop	Cost of one buyer against the price	owner + tech	SHOULD	Work out the cost of one buyer
+OWN-01	OWN	Named owner	Is one named person or agent responsible for this business?	PERSON	all	Name it	owner	SHOULD	Name who is responsible
+OWN-02	OWN	Owner said sell	Has the owner said yes to selling it?	PERSON	shop,app,b2b,media	The owner's recorded yes	owner	STOPS SELLING	Ask the owner once and record the yes
+APP-01	APP	App downloadable	Is the app approved and downloadable?	PERSON	app	Find it in the store	tech	STOPS SELLING	Submit the app and pass review
+APP-02	APP	App opens	Does it open past the first screen on a real phone and work?	PERSON	app	Install from the store and use it	owner + tech	STOPS SELLING	Install on a real phone and try it
+APP-03	APP	App privacy duties	Do account deletion and the store privacy answers match the app?	PERSON	app	Delete a test account; compare the store answers	tech	STOPS SELLING	Add account deletion and correct the store answers

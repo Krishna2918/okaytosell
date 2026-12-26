@@ -1,0 +1,5 @@
+# One row a business. state: live staged parked dropped. takes_money: yes no off. '-' means not recorded.
+key	name	address	kind	state	sells	takes_money	mail_domain	dkim_selector	health_url	legal_name	legal_address	sources
+widgets	Example Widgets (made up)	https://example.com/	web,shop	live	paper widgets	yes	example.com	-	-	Example Widgets Ltd	1 Sample Street	made up
+club	Sample Club (made up)	https://example.org/	web,sub,fun	staged	a monthly club	no	example.org	-	-	-	-	made up
+oldidea	Old Idea (made up)	-	web	dropped	nothing	no	-	-	-	-	-	made up
